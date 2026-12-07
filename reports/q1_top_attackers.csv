@@ -1,0 +1,16 @@
+player,team,position_group,minutes,np_goals,assists,npxg_90,xa_90,npxg_xa_90
+Christian Benteke,Liverpool,Forward,1636,8.0,3.0,0.562,0.148,0.711
+Alexis Sánchez,Arsenal,Forward,2518,13.0,4.0,0.403,0.272,0.675
+Wilfried Bony,Manchester City,Forward,1293,4.0,3.0,0.452,0.183,0.636
+Roberto Firmino,Liverpool,Midfielder,2045,10.0,7.0,0.324,0.295,0.619
+Jamie Vardy,Leicester City,Forward,3305,19.0,5.0,0.479,0.137,0.617
+Kevin De Bruyne,Manchester City,Forward,2086,7.0,9.0,0.194,0.406,0.6
+Sergio Agüero,Manchester City,Forward,2423,20.0,2.0,0.511,0.088,0.599
+Romelu Lukaku,Everton,Forward,3299,17.0,6.0,0.453,0.132,0.585
+Olivier Giroud,Arsenal,Forward,2548,15.0,6.0,0.432,0.151,0.583
+Mesut Özil,Arsenal,Midfielder,3135,6.0,19.0,0.171,0.395,0.567
+Leonardo Ulloa,Leicester City,Forward,1076,5.0,1.0,0.472,0.071,0.543
+Harry Kane,Tottenham Hotspur,Forward,3487,20.0,1.0,0.457,0.08,0.537
+Theo Walcott,Arsenal,Forward,1433,5.0,2.0,0.421,0.113,0.534
+Dimitri Payet,West Ham United,Forward,2688,9.0,12.0,0.17,0.364,0.534
+Erik Lamela,Tottenham Hotspur,Forward,2440,5.0,8.0,0.217,0.317,0.533

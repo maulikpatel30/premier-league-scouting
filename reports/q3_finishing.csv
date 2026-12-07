@@ -1,0 +1,62 @@
+player,team,minutes,np_goals,npxg,goals_minus_xg
+Sergio Agüero,Manchester City,2423,20.0,13.8,6.24
+Riyad Mahrez,Leicester City,3107,13.0,7.5,5.54
+André Ayew,Swansea City,3018,12.0,7.6,4.41
+Anthony Martial,Manchester United,2746,11.0,6.9,4.1
+Dimitri Payet,West Ham United,2688,9.0,5.1,3.93
+Graziano Pellè,Southampton,2293,11.0,7.7,3.28
+Georginio Wijnaldum,Newcastle United,3305,10.0,6.9,3.06
+Daniel Sturridge,Liverpool,1022,8.0,5.1,2.88
+Gylfi Sigurðsson,Swansea City,3043,8.0,5.1,2.86
+Olivier Giroud,Arsenal,2548,15.0,12.2,2.77
+Roberto Firmino,Liverpool,2045,10.0,7.4,2.65
+Andy Carroll,West Ham United,1535,8.0,5.5,2.5
+Kevin De Bruyne,Manchester City,2086,7.0,4.5,2.5
+Michail Antonio,West Ham United,2138,8.0,5.6,2.39
+Harry Kane,Tottenham Hotspur,3487,20.0,17.7,2.28
+Shane Long,Southampton,2215,10.0,8.0,2.02
+Alexis Sánchez,Arsenal,2518,13.0,11.3,1.74
+Dele Alli,Tottenham Hotspur,2538,10.0,8.4,1.6
+Jermain Defoe,Sunderland,2673,14.0,12.4,1.57
+Jordan Ayew,Aston Villa,2535,6.0,4.5,1.54
+Jamie Vardy,Leicester City,3305,19.0,17.6,1.4
+Pedro,Chelsea,2113,7.0,6.0,1.02
+Dieumerci Mbokani Bezua,Norwich City,1700,7.0,6.0,0.98
+Wayne Rooney,Manchester United,2503,7.0,6.1,0.89
+Christian Eriksen,Tottenham Hotspur,3043,6.0,5.1,0.89
+Philippe Coutinho,Liverpool,2105,8.0,7.1,0.87
+Yannick Bolasie,Crystal Palace,2175,5.0,4.3,0.67
+Salomón Rondón,West Bromwich Albion,2649,9.0,8.3,0.66
+Arouna Koné,Everton,1522,5.0,4.6,0.41
+Romelu Lukaku,Everton,3299,17.0,16.6,0.41
+Troy Deeney,Watford,3450,7.0,6.6,0.4
+Diego Costa,Chelsea,2477,12.0,11.8,0.19
+Joshua King,AFC Bournemouth,1976,6.0,5.8,0.16
+Mame Diouf,Stoke City,1362,5.0,4.9,0.14
+Mesut Özil,Arsenal,3135,6.0,6.0,0.03
+Dušan Tadić,Southampton,2348,6.0,6.0,0.0
+Fabio Borini,Sunderland,1962,4.0,4.0,-0.04
+Juan Mata,Manchester United,3061,5.0,5.1,-0.08
+Yaya Touré,Manchester City,2406,5.0,5.1,-0.1
+Ross Barkley,Everton,3179,6.0,6.1,-0.12
+Rudy Gestede,Aston Villa,1799,5.0,5.2,-0.24
+Sadio Mané,Southampton,2698,11.0,11.3,-0.27
+Raheem Sterling,Manchester City,1988,6.0,6.4,-0.41
+Cheikhou Kouyaté,West Ham United,3179,5.0,5.4,-0.45
+Jonathan Walters,Stoke City,1821,5.0,5.5,-0.53
+Leonardo Ulloa,Leicester City,1076,5.0,5.6,-0.64
+Matt Ritchie,AFC Bournemouth,3106,4.0,4.6,-0.64
+Saido Berahino,West Bromwich Albion,1886,4.0,4.7,-0.66
+Marko Arnautović,Stoke City,2898,8.0,8.7,-0.73
+Erik Lamela,Tottenham Hotspur,2440,5.0,5.9,-0.87
+Theo Walcott,Arsenal,1433,5.0,6.7,-1.7
+Bafétimbi Gomis,Swansea City,1812,5.0,6.8,-1.84
+Odion Ighalo,Watford,3282,15.0,16.9,-1.92
+Shinji Okazaki,Leicester City,2116,5.0,7.1,-2.12
+Christian Benteke,Liverpool,1636,8.0,10.2,-2.22
+Diafra Sakho,West Ham United,1572,5.0,7.4,-2.35
+Aaron Ramsey,Arsenal,2741,5.0,7.4,-2.37
+Memphis Depay,Manchester United,1576,2.0,4.4,-2.38
+Wilfried Bony,Manchester City,1293,4.0,6.5,-2.5
+Aleksandar Mitrović,Newcastle United,2326,7.0,10.3,-3.29
+Cameron Jerome,Norwich City,1865,3.0,7.3,-4.3

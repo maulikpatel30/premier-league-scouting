@@ -1,0 +1,32 @@
+player,team,team_finish,position_group,minutes,elite_metrics,pct_npxg,pct_xa,pct_prog_passes,pct_prog_carries,pct_ball_wins,pct_dribbles
+Robert Brady,Norwich City,19,Defender,3111,5,97.0,100.0,87.0,92.0,68.0,92.0
+Ross Barkley,Everton,11,Midfielder,3179,4,88.0,87.0,78.0,90.0,2.0,96.0
+Andros Townsend,Newcastle United,18,Forward,1206,4,11.0,89.0,65.0,96.0,96.0,98.0
+Daryl Janmaat,Newcastle United,18,Defender,2929,3,47.0,91.0,83.0,86.0,48.0,93.0
+Wilfried Zaha,Crystal Palace,15,Forward,2592,3,4.0,60.0,70.0,93.0,95.0,100.0
+Junior Stanislas,AFC Bournemouth,16,Midfielder,1491,3,77.0,91.0,79.0,95.0,16.0,86.0
+Gerard Deulofeu,Everton,11,Forward,1447,3,8.0,99.0,90.0,99.0,70.0,79.0
+Charlie Daniels,AFC Bournemouth,16,Defender,3444,2,45.0,78.0,78.0,88.0,8.0,91.0
+Georginio Wijnaldum,Newcastle United,18,Midfielder,3305,2,92.0,61.0,9.0,57.0,9.0,88.0
+Idrissa Gueye,Aston Villa,20,Midfielder,3203,2,17.0,17.0,35.0,65.0,96.0,87.0
+Patrick van Aanholt,Sunderland,17,Defender,3114,2,84.0,93.0,64.0,83.0,79.0,90.0
+Yohan Cabaye,Crystal Palace,15,Midfielder,2773,2,67.0,71.0,85.0,9.0,95.0,23.0
+Séamus Coleman,Everton,11,Defender,2502,2,75.0,71.0,80.0,97.0,62.0,95.0
+Nathan Redmond,Norwich City,19,Midfielder,2462,2,61.0,77.0,56.0,96.0,21.0,89.0
+Adam Smith,AFC Bournemouth,16,Defender,2231,2,25.0,48.0,36.0,97.0,68.0,93.0
+Ayoze Pérez,Newcastle United,18,Forward,2150,2,26.0,57.0,57.0,40.0,100.0,85.0
+Micah Richards,Aston Villa,20,Defender,2143,2,86.0,26.0,15.0,58.0,53.0,85.0
+José Jurado,Watford,13,Midfielder,2049,2,46.0,76.0,51.0,86.0,15.0,91.0
+Wes Hoolahan,Norwich City,19,Midfielder,2043,2,71.0,86.0,83.0,88.0,6.0,71.0
+Kyle Naughton,Swansea City,12,Defender,1936,2,21.0,96.0,88.0,60.0,22.0,67.0
+DeAndre Yedlin,Sunderland,17,Defender,1903,2,28.0,66.0,23.0,86.0,42.0,87.0
+Chris Brunt,West Bromwich Albion,14,Defender,1884,2,37.0,89.0,93.0,56.0,4.0,71.0
+Stéphane Sessègnon,West Bromwich Albion,14,Midfielder,1818,2,39.0,73.0,25.0,97.0,11.0,95.0
+Tom Cleverley,Everton,11,Forward,1686,2,3.0,39.0,86.0,8.0,99.0,15.0
+Leighton Baines,Everton,11,Defender,1556,2,31.0,85.0,100.0,73.0,48.0,65.0
+Jefferson Montero,Swansea City,12,Forward,1415,2,15.0,71.0,69.0,100.0,44.0,86.0
+Marc Pugh,AFC Bournemouth,16,Midfielder,1412,2,86.0,55.0,24.0,93.0,22.0,81.0
+Lamine Koné,Sunderland,17,Defender,1379,2,98.0,53.0,8.0,32.0,93.0,35.0
+Duncan Watmore,Sunderland,17,Midfielder,999,2,90.0,63.0,1.0,98.0,0.0,84.0
+Jose Cholevas,Watford,13,Defender,985,2,66.0,73.0,49.0,93.0,72.0,97.0
+Max Gradel,AFC Bournemouth,16,Midfielder,906,2,79.0,67.0,16.0,94.0,49.0,85.0

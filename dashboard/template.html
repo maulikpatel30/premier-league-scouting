@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premier League Scouting 2015-16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a club analyst's scouting report, newspaper-graphics standard
+   IDEA a printed scouting dossier: findings as headlines, pitch-green bands, player cards
+   PICTURE team-style scatter (passes vs ball wins) with Leicester singled out; then a player explorer
+   COLOUR white ground, pitch green #14532d bands, ink, Leicester blue #1d4ed8 accent, carmine for selection
+   TYPE Barlow Condensed (kit lettering) + Inter
+   LAYOUT finding + KPIs over the team chart; explorer chart beside its leaderboard; stack under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#0f1a14,#e8efe9);--mute:light-dark(#55635a,#9fb0a5);--line:light-dark(#dfe6e1,#22312a);--panel:light-dark(#f4f7f5,#121d17);--green:light-dark(#14532d,#1f7a45);--blue:light-dark(#1d4ed8,#6f97ff);--red:light-dark(#c1121f,#ff6b74);--dot:light-dark(#9aa8a0,#56675d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--green);color:#f2f7f3}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:22ch}
+.hero p{max-width:68ch;color:#cfe3d5;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:24px}
+.kpi{border-top:2px solid rgba(255,255,255,.35);padding-top:8px}
+.kpi .big{font-size:clamp(30px,4vw,40px);white-space:nowrap}.kpi span{display:block;font-size:14px;color:#cfe3d5}
+</style>
+<header class="band hero"><div class="wrap">
+  <h1>Leicester won the 2015-16 Premier League with the 18th-most passes and the most ball wins</h1>
+  <p>A scouting dashboard built from StatsBomb event data: every pass, shot, tackle and carry in all 380 matches, turned into per-90-minute player profiles.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+.note{color:var(--mute);font-size:14px;margin:6px 0 0}
+.side p{margin:0 0 12px}
+</style>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Champions without the ball</h2>
+    <p class="note">Each dot is a club. Passes attempted over the season against ball wins (tackles won plus interceptions).</p>
+    <div class="fig" id="teamFig" style="min-height:400px"><svg id="teamSvg"></svg></div>
+  </div>
+  <div class="side" id="teamSide"></div>
+</div></section>
+
+<style>
+.explorer{background:var(--panel);border-block:1px solid var(--line)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 0 6px}
+label.c{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
+select,input[type=range]{font:16px Inter,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0 4px;accent-color:var(--green)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.pick td{background:color-mix(in srgb,var(--red) 10%,transparent)}
+tbody tr{cursor:pointer}tbody tr:hover td{background:color-mix(in srgb,var(--green) 8%,transparent)}
+</style>
+<section class="band explorer"><div class="wrap">
+  <h2>Player explorer</h2>
+  <p class="note">Outfield players with at least the chosen minutes. Click a dot or a row to open the player's profile below. Leicester players are blue.</p>
+  <div class="controls">
+    <label class="c" for="pos">Position<select id="pos"><option>All</option><option>Forward</option><option>Midfielder</option><option>Defender</option></select></label>
+    <label class="c" for="xm">Horizontal axis<select id="xm"></select></label>
+    <label class="c" for="ym">Vertical axis<select id="ym"></select></label>
+    <label class="c" for="mins">Minimum minutes: <b id="minsOut">900</b><input id="mins" type="range" min="900" max="3000" step="100" value="900"></label>
+  </div>
+  <div class="two">
+    <div class="fig" id="pFig" style="min-height:440px"><svg id="pSvg"></svg></div>
+    <div><h3 style="margin:0 0 6px;font-size:16px" id="lbTitle"></h3><div class="scroll"><table id="lb"></table></div></div>
+  </div>
+</div></section>
+
+<style>
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:760px){.prof{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font-family:"Barlow Condensed",Inter,sans-serif;font-size:30px;margin:0;line-height:1.05}
+.card .meta{color:var(--mute);font-size:14px;margin:2px 0 12px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px;transition:width .4s}
+.val{text-align:right;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:8px;margin-bottom:12px}
+.stats div{background:var(--panel);border-radius:8px;padding:8px}.stats b{display:block;font-size:20px;font-family:"Barlow Condensed",Inter,sans-serif}.stats span{font-size:13px;color:var(--mute)}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Compare two players</h2>
+  <p class="note">Percentile rank against players in the same position group (100 = best in the league). Pick from the lists or click players above.</p>
+  <div class="controls">
+    <label class="c" for="pa">Player A<select id="pa"></select></label>
+    <label class="c" for="pb">Player B<select id="pb"></select></label>
+  </div>
+  <div class="prof"><div class="card" id="cardA"></div><div class="card" id="cardB"></div></div>
+</div></section>
+
+<style>
+.gems{background:var(--panel);border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+<section class="band gems"><div class="wrap two">
+  <div>
+    <h2>Hidden gems at bottom-half clubs</h2>
+    <p class="note">Players at clubs that finished 11th to 20th who rank in the top 15% of their position for at least two key metrics (xG, xA, progressive passes, progressive carries, ball wins, dribbles).</p>
+    <div class="scroll" style="margin-top:12px"><table id="gemsT"></table></div>
+  </div>
+  <div class="side">
+    <h2>Finishing above expectation</h2>
+    <p class="note">Non-penalty goals minus non-penalty expected goals (players with at least 4 npxG).</p>
+    <div id="finish" style="margin-top:12px"></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap note">
+  Data: StatsBomb Open Data, Premier League 2015-16 (free for non-commercial use). Analysis in Python and DuckDB SQL. Per-90 rates use players with 900+ minutes; goalkeepers excluded.
+</div></footer>
+
+<script>
+{
+const P = __PLAYERS__;
+const T = __TEAMS__;
+const G = __GEMS__;
+const F = __FINISH__;
+const K = __KPIS__;
+const M = {
+  npxg_xa_90:"npxG + xA per 90", npxg_90:"Non-penalty xG per 90", xa_90:"Expected assists per 90",
+  np_goals_90:"Non-penalty goals per 90", shots_90:"Shots per 90", key_passes_90:"Key passes per 90",
+  prog_passes_90:"Progressive passes per 90", prog_carries_90:"Progressive carries per 90",
+  box_passes_90:"Passes into the box per 90", dribbles_90:"Dribbles completed per 90",
+  ball_wins_90:"Ball wins per 90", tackles_won_90:"Tackles won per 90", interceptions_90:"Interceptions per 90",
+  pressures_90:"Pressures per 90", aerials_won_90:"Aerials won per 90", pass_completion_pct:"Pass completion %"
+};
+const PCT = [["pct_npxg","Non-penalty xG"],["pct_xa","Expected assists"],["pct_key_passes","Key passes"],["pct_prog_passes","Progressive passes"],["pct_prog_carries","Progressive carries"],["pct_dribbles","Dribbles"],["pct_ball_wins","Ball wins"],["pct_pressures","Pressures"],["pct_aerials","Aerials won"],["pct_pass_completion","Pass completion"]];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const LEI = "Leicester City";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const nice = (lo, hi, n) => { const step = Math.pow(10, Math.floor(Math.log10((hi - lo) / n))); const e = [1,2,2.5,5,10].map(m => m*step).find(s => (hi - lo) / s <= n) || step*10; const out = []; for (let v = Math.ceil(lo/e)*e; v <= hi + 1e-9; v += e) out.push(+v.toFixed(6)); return out; };
+const fmt = v => Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : (+v.toFixed(2)).toString();
+
+$("kpis").innerHTML = K.map(k => `<div class="kpi"><div class="big">${esc(k[0])}</div><span>${esc(k[1])}</span></div>`).join("");
+
+const rankOf = (key, team) => 1 + T.filter(t => t[key] > team[key]).length;
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[n % 10] || "th"));
+const lei = T.find(t => t.team === LEI);
+$("teamSide").innerHTML = `
+  <p><b>Leicester ranked ${ord(rankOf("passes", lei))} of 20 in passes</b> (${lei.passes.toLocaleString()}) and ${ord(rankOf("pass_completion_pct", lei))} in pass completion (${lei.pass_completion_pct}%), but <b>${ord(rankOf("ball_wins", lei))} in ball wins</b> (${lei.ball_wins.toLocaleString()}).</p>
+  <p>They let opponents have the ball, won it back, and attacked quickly. They scored ${lei.team_np_goals} non-penalty goals from ${lei.team_npxg} expected, and their average shot was the ${rankOf("xg_per_shot", lei) === 1 ? "highest-quality" : ord(rankOf("xg_per_shot", lei)) + "-highest-quality"} chance in the league (${lei.xg_per_shot} xG per shot).</p>
+  <p>N'Golo Kanté led the league in tackles and interceptions. Use the explorer below to find him.</p>`;
+
+function scatter(svg, data, xk, yk, opts) {
+  const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 520;
+  const m = {l: 54, r: 18, t: 14, b: 44};
+  const xs = data.map(d => d[xk]), ys = data.map(d => d[yk]);
+  const pad = (a, b) => [(a - (b - a) * .06), (b + (b - a) * .06)];
+  const [x0, x1] = pad(Math.min(...xs), Math.max(...xs)), [y0, y1] = pad(Math.min(...ys), Math.max(...ys));
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  let s = "";
+  nice(x0, x1, narrow ? 4 : 7).forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}" stroke="${css("--line")}"/><text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${fmt(v)}</text>`; });
+  nice(y0, y1, narrow ? 4 : 6).forEach(v => { s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--line")}"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; });
+  s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle" style="fill:${css("--mute")}">${esc(opts.xl)}</text>`;
+  s += `<text transform="translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle" style="fill:${css("--mute")}">${esc(opts.yl)}</text>`;
+  const order = [...data].sort((a, b) => opts.rank(a) - opts.rank(b));
+  order.forEach(d => {
+    const col = opts.color(d), r = opts.radius(d);
+    s += `<circle cx="${X(d[xk])}" cy="${Y(d[yk])}" r="${r}" fill="${col}" fill-opacity="${opts.rank(d) ? .95 : .55}" stroke="${css("--bg")}" stroke-width="1" data-id="${esc(opts.id(d))}" style="cursor:${opts.click ? "pointer" : "default"}"><title>${esc(opts.tip(d))}</title></circle>`;
+  });
+  const placed = [];
+  opts.labels(data).forEach(d => {
+    const x = X(d[xk]), y = Y(d[yk]), txt = opts.label(d), w = txt.length * 7.2, right = x + 9 + w > W - m.r;
+    const box = right ? [x - 9 - w, x - 9] : [x + 9, x + 9 + w];
+    let ly = y + 4;
+    for (let tries = 0; tries < 4 && placed.some(p => Math.abs(p.y - ly) < 15 && p.a < box[1] && box[0] < p.b); tries++) ly += 15;
+    if (placed.some(p => Math.abs(p.y - ly) < 15 && p.a < box[1] && box[0] < p.b)) return;
+    placed.push({y: ly, a: box[0], b: box[1]});
+    s += `<text x="${right ? box[1] : box[0]}" y="${ly}" text-anchor="${right ? "end" : "start"}" style="font-weight:600">${esc(txt)}</text>`;
+  });
+  svg.innerHTML = s;
+  if (opts.click) svg.querySelectorAll("circle").forEach(c => c.addEventListener("click", () => opts.click(c.dataset.id)));
+}
+
+const teamSvg = $("teamSvg");
+const drawTeams = () => scatter(teamSvg, T, "passes", "ball_wins", {
+  xl: "Passes attempted", yl: "Ball wins", id: d => d.team,
+  color: d => d.team === LEI ? css("--blue") : d.team_finish <= 4 ? css("--green") : css("--dot"),
+  radius: d => d.team === LEI ? 9 : 6.5, rank: d => d.team === LEI ? 2 : d.team_finish <= 4 ? 1 : 0,
+  tip: d => `${d.team} (finished ${d.team_finish}): ${d.passes.toLocaleString()} passes, ${d.ball_wins} ball wins`,
+  labels: data => data.filter(d => d.team_finish <= 4 || ["Sunderland","West Bromwich Albion"].includes(d.team)),
+  label: d => `${d.team.replace("West Bromwich Albion","West Brom").replace("Tottenham Hotspur","Tottenham").replace("Manchester City","Man City")} (${d.team_finish})`
+});
+const teamRO = new ResizeObserver(drawTeams); teamRO.observe(teamSvg);
+
+const keys = Object.keys(M);
+$("xm").innerHTML = keys.map(k => `<option value="${k}">${M[k]}</option>`).join("");
+$("ym").innerHTML = $("xm").innerHTML;
+$("xm").value = "npxg_90"; $("ym").value = "xa_90";
+let picked = [P.find(p => p.player === "N'Golo Kanté")?.player_id, P.find(p => p.player === "Riyad Mahrez")?.player_id];
+
+function filtered() {
+  const pos = $("pos").value, mins = +$("mins").value;
+  return P.filter(p => p.minutes >= mins && (pos === "All" || p.position_group === pos));
+}
+function pick(id) {
+  id = +id;
+  if (picked.includes(id)) return;
+  picked = [picked[1], id];
+  $("pa").value = picked[0]; $("pb").value = picked[1];
+  drawCards(); drawExplorer();
+  $("cardA").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest"});
+}
+const pSvg = $("pSvg");
+function drawExplorer() {
+  const xk = $("xm").value, yk = $("ym").value, data = filtered();
+  $("minsOut").textContent = $("mins").value;
+  scatter(pSvg, data, xk, yk, {
+    xl: M[xk], yl: M[yk], id: d => d.player_id, click: pick,
+    color: d => picked.includes(d.player_id) ? css("--red") : d.team === LEI ? css("--blue") : css("--dot"),
+    radius: d => picked.includes(d.player_id) ? 7.5 : 5.5,
+    rank: d => picked.includes(d.player_id) ? 2 : d.team === LEI ? 1 : 0,
+    tip: d => `${d.player} (${d.team}, ${d.position_group}): ${M[xk]} ${d[xk]}, ${M[yk]} ${d[yk]}`,
+    labels: data => { const top = [...data].sort((a, b) => (b[xk] / Math.max(...data.map(d => d[xk]))) + (b[yk] / Math.max(...data.map(d => d[yk]))) - (a[xk] / Math.max(...data.map(d => d[xk]))) - (a[yk] / Math.max(...data.map(d => d[yk])))).slice(0, pSvg.clientWidth < 520 ? 3 : 5); return [...new Set([...top, ...data.filter(d => picked.includes(d.player_id))])]; },
+    label: d => d.player
+  });
+  const top = [...data].sort((a, b) => b[yk] - a[yk]).slice(0, 10);
+  $("lbTitle").textContent = `Top 10: ${M[yk]}`;
+  $("lb").innerHTML = `<thead><tr><th>#</th><th>Player</th><th>Club</th><th class="n">Mins</th><th class="n">Value</th></tr></thead><tbody>` +
+    top.map((d, i) => `<tr data-id="${d.player_id}" class="${picked.includes(d.player_id) ? "pick" : ""}"><td>${i + 1}</td><td>${esc(d.player)}</td><td>${esc(d.team)}</td><td class="n">${d.minutes.toLocaleString()}</td><td class="n">${d[yk]}</td></tr>`).join("") + "</tbody>";
+  $("lb").querySelectorAll("tbody tr").forEach(r => r.addEventListener("click", () => pick(r.dataset.id)));
+}
+["pos", "xm", "ym", "mins"].forEach(id => $(id).addEventListener("input", drawExplorer));
+const pRO = new ResizeObserver(drawExplorer); pRO.observe(pSvg);
+
+const opts = [...P].sort((a, b) => a.player.localeCompare(b.player)).map(p => `<option value="${p.player_id}">${esc(p.player)} (${esc(p.team)})</option>`).join("");
+$("pa").innerHTML = opts; $("pb").innerHTML = opts;
+$("pa").value = picked[0]; $("pb").value = picked[1];
+$("pa").addEventListener("input", e => { picked[0] = +e.target.value; drawCards(); drawExplorer(); });
+$("pb").addEventListener("input", e => { picked[1] = +e.target.value; drawCards(); drawExplorer(); });
+function card(el, id, color) {
+  const p = P.find(x => x.player_id === id);
+  if (!p) { el.innerHTML = "<p class='note'>Pick a player.</p>"; return; }
+  el.innerHTML = `<h3>${esc(p.player)}</h3><div class="meta">${esc(p.team)} (finished ${p.team_finish}) · ${esc(p.main_position)} · ${p.minutes.toLocaleString()} minutes</div>
+  <div class="stats"><div><b>${p.np_goals}</b><span>NP goals</span></div><div><b>${p.assists}</b><span>Assists</span></div><div><b>${p.npxg_90}</b><span>npxG / 90</span></div><div><b>${p.xa_90}</b><span>xA / 90</span></div></div>` +
+  PCT.map(([k, l]) => `<div class="row"><span>${l}</span><div class="track"><div class="fill" style="width:${p[k]}%;background:${color}"></div></div><span class="val">${p[k]}</span></div>`).join("");
+}
+function drawCards() { card($("cardA"), picked[0], css("--green")); card($("cardB"), picked[1], css("--blue")); }
+drawCards();
+
+$("gemsT").innerHTML = `<thead><tr><th>Player</th><th>Club</th><th class="n">Finish</th><th>Position</th><th class="n">Elite metrics</th></tr></thead><tbody>` +
+  G.slice(0, 12).map(g => `<tr data-id="${g.player_id}"><td>${esc(g.player)}</td><td>${esc(g.team)}</td><td class="n">${g.team_finish}</td><td>${esc(g.position_group)}</td><td class="n">${g.elite_metrics}</td></tr>`).join("") + "</tbody>";
+$("gemsT").querySelectorAll("tbody tr").forEach(r => r.addEventListener("click", () => pick(r.dataset.id)));
+
+const fmax = Math.max(...F.map(f => Math.abs(f.goals_minus_xg)));
+$("finish").innerHTML = F.slice(0, 10).map(f => `<div class="row" style="grid-template-columns:10em minmax(0,1fr) 3.2em"><span>${esc(f.player)}</span><div class="track"><div class="fill" style="width:${Math.abs(f.goals_minus_xg) / fmax * 100}%;background:var(--green)"></div></div><span class="val">+${f.goals_minus_xg}</span></div>`).join("") +
+  `<p class="note">Agüero scored ${F[0].np_goals} non-penalty goals from ${F[0].npxg} expected. Mahrez, Leicester's creator, was second.</p>`;
+}
+</script>
+</body>
+</html>
