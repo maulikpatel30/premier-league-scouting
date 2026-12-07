@@ -4,7 +4,7 @@ A player scouting analysis built from **StatsBomb event data**: every pass, shot
 
 Raw events (about 1 GB of JSON) are turned into per-player season totals in Python, analysed with **SQL in DuckDB**, and presented in an **interactive dashboard**.
 
-**[Open the dashboard](dashboard/index.html)**, or serve it with GitHub Pages.
+**[Open the live dashboard](https://maulikpatel30.github.io/premier-league-scouting/dashboard/)** (hosted on GitHub Pages).
 
 ## Business questions
 
